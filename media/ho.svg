@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450">
+<title>Khinh khí cầu trên hồ lúc chiều tà</title>
+<rect width="720" height="450" fill="#ffe5b8"/>
+<circle cx="531" cy="172" r="95" fill="#ff865b"/>
+<path d="M0 235L132 110 198 179 297 93 429 218 529 168 638 219 720 140V300H0Z" fill="#9088db"/>
+<path d="M228 153L297 93 350 143 303 128 280 148 265 133Z" fill="#fff8eb"/>
+<path d="M0 182Q95 183 207 231T399 242Q458 253 545 215T720 205V282H0Z" fill="#216c69"/>
+<path d="M0 256Q156 200 317 253T601 229Q666 202 720 222V315H0Z" fill="#183b46"/>
+<rect y="269" width="720" height="181" fill="#78d1c6"/>
+<path d="M0 270H720V283L609 310 520 289 332 330 130 300 0 318Z" fill="#309d96"/>
+<path d="M0 271H720M110 324h136m-82 14h104m221-44h90m-115 17h122m-89 15h71m-94 16h103m-80 18h42m-106 13h46" stroke="#fff1cd" stroke-width="6" stroke-linecap="round"/>
+<path d="M0 334Q182 326 264 426L255 450H0ZM720 363Q596 371 471 450H720Z" fill="#125355"/>
+<g fill="#183341"><path id="fir" d="M35 419v-21H0l21-33H6l17-29H13l25-51 25 51H53l17 29H55l21 33H41v21Z"/>
+<path d="M106 415v-26H83l17-34H88l21-48 22 48h-12l18 34h-24v26ZM615 443v-25h-26l17-33h-10l23-47 25 47h-11l20 33h-30v25ZM671 422v-29h-41l26-43h-16l23-36h-13l27-59 31 59h-14l23 36h-16l19 32v40Z"/>
+<path d="M0 373Q134 368 300 450H0ZM720 383Q628 400 523 450H720Z"/></g>
+<g transform="translate(160 78)" stroke="#1c2941" stroke-width="4" stroke-linejoin="round">
+<path d="M-17 64L-10 97H10L17 64" fill="none"/>
+<path d="M-15 66C-31 46-53 24-47-4C-37-51 37-51 47-4C53 24 31 46 15 66Z" fill="#ff704e"/>
+<path d="M-5 66C-20 32-32-29 0-39C32-29 20 32 5 66Z" fill="#fffaf0"/>
+<path d="M-13 85H13L10 101H-10Z" fill="#f6b346"/>
+</g>
+<path d="M390 93q14-5 25 11q8-16 23-16m193-25q10-5 20 6q7-10 17-11M35 116q10-5 20 6q7-10 17-11" stroke="#20223c" fill="none" stroke-width="5" stroke-linecap="round"/>
+</svg>

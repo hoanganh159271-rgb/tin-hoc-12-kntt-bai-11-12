@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<title>Đăng ký ngoại khóa</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.4 system-ui,sans-serif;background:#ecf7f1;color:#20243a;max-width:580px;margin:auto;padding:12px;overflow-wrap:anywhere}
+h3,p{margin:0 0 10px}
+label,button,input,textarea,select,output,iframe{display:block;width:100%;font:inherit;margin:6px 0 10px}
+input,textarea,select,button,iframe{border:1px solid #c0cad4;border-radius:8px;padding:6px;background:#fff}
+button{background:#493ca8;color:white;cursor:pointer}a{margin-right:10px;display:inline-block;color:#4437a0}
+</style>
+</head>
+<body>
+<form action="/clb" method="post">
+  <h3>Đăng ký ngoại khóa</h3>
+  <label>Họ tên <input name="ten" required></label>
+  <label>Câu lạc bộ
+    <select name="clb">
+      <option value="tt">Thể thao</option>
+      <option value="nt">Nghệ thuật</option>
+    </select>
+  </label>
+  <label>Lý do
+    <textarea name="lydo" rows="2"></textarea>
+  </label>
+  <button type="submit">Đăng ký</button>
+</form>
+<output aria-live="polite"></output>
+<script>document.querySelector("form").addEventListener("submit", e=>{e.preventDefault();document.querySelector("output").textContent="Mô phỏng tại chỗ · "+new URLSearchParams(new FormData(e.target)).toString()})</script>
+</body>
+</html>
