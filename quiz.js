@@ -14,7 +14,8 @@ const isCorrect=item=>{
  const q=byId(item.id);
  if(item.answer===undefined)return false;
  if(q.type!=='short')return item.answer===0;
- const clean=String(item.answer).toLowerCase().trim();
+ const clean=String(item.answer).toLowerCase().trim().replace(/\s+/g,' ');
+ if(q.n<=10)return [q.options[0],...(q.aliases||[])].some(a=>a.toLowerCase()===clean||(q.n>=7&&'<'+a.toLowerCase()+'>'===clean));
  return /^\d+$/.test(q.options[0])?/^\d+(?:[.,]0+)?(?:\s*px)?$/.test(clean)&&parseFloat(clean)===Number(q.options[0]):[q.options[0],'<'+q.options[0]+'>'].includes(clean);
 };
 const feedbackIsOn=()=>!session.exam||session.finished;
@@ -22,14 +23,14 @@ function resumeBar(){
  return `<a href="#quiz" class="resume">${icon('clock')}<span>${esc(session.name)} · Đã làm ${countDone()}/${session.items.length}</span><strong>Làm tiếp ${icon('arrow',17)}</strong></a>`;
 }
 function practice(n){
- if(![11,12].includes(n))n=0;
+ if(!units.includes(n))n=0;
  header('practice');
  const all=qs(n);
- const sets=[['all','layers','Toàn bộ câu hỏi','Đủ ba dạng bài',all.length],['common','bolt','Dạng hay gặp','Các kiến thức thường được hỏi',all.filter(q=>q.common).length],
- ['mc','check','Trắc nghiệm','Chọn một trong bốn đáp án',all.filter(q=>q.type==='mc').length],['tf','tick','Đúng / Sai','Đọc nhận định và mã mẫu',all.filter(q=>q.type==='tf').length],['short','pen','Trả lời ngắn','Điền thẻ, thuộc tính hoặc số',all.filter(q=>q.type==='short').length],['quick','clock','Ôn nhanh','10 câu hay gặp ngẫu nhiên',10]];
+ const sets=[['all','layers','Toàn bộ câu hỏi','Đủ ba dạng bài',all.length],['common','bolt','Trọng tâm','Các ý chính cần nắm',all.filter(q=>q.common).length],
+ ['mc','check','Trắc nghiệm','Chọn một trong bốn đáp án',all.filter(q=>q.type==='mc').length],['tf','tick','Đúng / Sai','Đánh giá từng nhận định',all.filter(q=>q.type==='tf').length],['short','pen','Trả lời ngắn','Điền từ khóa hoặc số',all.filter(q=>q.type==='short').length],['quick','clock','Ôn nhanh','10 câu ngẫu nhiên',10]];
  return `<div class="wrap subpage"><div class="eyebrow"><i></i>Học đến đâu, luyện đến đó</div><h1>Luyện tập</h1>
  ${session&&!session.finished?resumeBar():''}
- <div class="filters"><div class="segmented">${[0,11,12].map(i=>`<a href="#practice/${i}" class="${i===n?'active':''}">${i?'Bài '+i:'Cả hai bài'}</a>`).join('')}</div>
+ <div class="filters">${options(n)}
  <label class="mode"><input type="checkbox" id="examMode" ${exam?'checked':''}> Chấm khi nộp bài</label></div>
  <p class="muted" id="modeHint">${exam?'Bạn có thể sửa đáp án đến khi nộp.':'Chọn đáp án để biết đúng hoặc sai. Bấm Giải thích khi muốn xem chi tiết.'}</p>
  <div class="sets">${sets.map(([id,k,title,note,total])=>`<button class="set" data-do="start/${n}/${id}"><span class="setIcon">${icon(k,22)}</span><span><b>${title}</b><small>${note}</small></span><em>${total} câu ${icon('right',16)}</em></button>`).join('')}</div>
@@ -57,10 +58,10 @@ function newQuiz(n,kind,confirmed=false) {
    return;
  }
  let items=qs(n);
- let name=(n?'Bài '+n:'Hai bài')+' · '+(modes[kind]||({all:'Tổng hợp',quick:'Ôn nhanh',common:'Hay gặp',wrong:'Câu sai',again:'Làm lại',retry:'Ôn lại'})[kind]);
+ let name=(n?'Bài '+n:'12 bài')+' · '+(modes[kind]||({all:'Tổng hợp',quick:'Ôn nhanh',common:'Trọng tâm',wrong:'Câu sai',again:'Làm lại',retry:'Ôn lại'})[kind]);
  if(kind==='quick'){
    const draw=(course,num)=>shuffle(qs(course).filter(q=>q.common)).slice(0,num);
-   items=n?draw(n,10):shuffle(draw(11,5).concat(draw(12,5)));
+   items=n?shuffle([...draw(n,10),...shuffle(qs(n).filter(q=>!q.common))].slice(0,10)):shuffle(units).slice(0,10).flatMap(k=>draw(k,1));
  }else if(kind==='common')items=shuffle(items.filter(q=>q.common));
  else if(kind==='wrong'){items=shuffle(mistakes());name='Làm lại câu sai'}
  else if(kind==='again'||kind==='retry'){
@@ -100,7 +101,7 @@ function renderQuiz(reset=true){
  <button data-do="jump" class="quizPos">${icon('grid',18)} Câu ${pos+1} <span>/ ${items.length}</span></button>
  <span class="qName">${esc(session.name)} ${session.exam?'· Chấm khi nộp':''}</span>
  ${btn('size','Aa','square typeSize','aria-label="Cỡ chữ"')}${btn('finish','Nộp bài','btn small')}</div>${bar(done,items.length)}</div>
- <div class="qScroll"><div class="qPanel c${q.n}"><div class="qMeta"><span class="tag">Bài ${q.n}</span><strong>${modes[q.type]}</strong>${q.common?`<span class="hot">${icon('bolt',15)} Hay gặp</span>`:''}</div>
+ <div class="qScroll"><div class="qPanel c${q.n}"><div class="qMeta"><span class="tag">Bài ${q.n}</span><strong>${modes[q.type]}</strong>${q.common?`<span class="hot">${icon('bolt',15)} Trọng tâm</span>`:''}</div>
  <h1>${esc(q.ask)}</h1>
  ${q.code?`<pre class="qCode">${esc(q.code)}</pre>`:''}
  ${q.type==='short'?`<form id="shortAnswer"><input autocomplete="off" autocapitalize="off" spellcheck="false" id="answer" placeholder="Nhập câu trả lời…" aria-label="Câu trả lời" maxlength="75" value="${esc(item.answer??item.draft??'')}" ${locked?'disabled':''} ${/^\d+$/.test(q.options[0])?'inputmode="numeric"':''} required><button class="btn dark" ${locked?'disabled':''}>${session.exam?'Lưu':'Kiểm tra'}</button></form>`:
