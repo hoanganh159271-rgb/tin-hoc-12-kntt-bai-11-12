@@ -15,10 +15,19 @@ Trang tự học theo SGK Tin học 12, định hướng Tin học ứng dụng,
 ## Cách học
 
 - Tìm bài theo số, tên hoặc từ khóa có dấu hay không dấu. Mỗi bài có kiến thức, minh họa, mẹo ghi nhớ và bài tập. Toàn bộ có 52 mục kiến thức, 12 nhiệm vụ mô phỏng và 14 bài viết mã có tiêu chí chấm.
-- Luyện riêng từng bài hoặc trộn nhiều bài. Kho 206 câu gồm 140 câu trắc nghiệm, 38 câu đúng/sai và 28 câu trả lời ngắn. Chọn **Giải thích** để xem cách làm. Bật **Chấm khi nộp bài** để tự kiểm tra mà không thấy trước kết quả.
+- Luyện riêng từng bài hoặc trộn nhiều bài. Kho 494 câu gồm 332 câu trắc nghiệm, 134 câu đúng/sai và 28 câu trả lời ngắn. Chọn **Giải thích** để xem cách làm. Bật **Chấm khi nộp bài** để tự kiểm tra mà không thấy trước kết quả.
 - Dùng các phím A, B, C, D để chọn đáp án, mũi tên trái, phải để chuyển câu. Trong trình soạn mã, dùng Ctrl + Enter hoặc Cmd + Enter để chạy.
 - Tiến độ, lượt làm gần đây và câu sai lưu trong trình duyệt. Giữ nguyên tên khóa và mã câu của Bài 11–12. Mã đang thử chỉ tồn tại trong phiên trang hiện tại.
 - Mô phỏng không thay đổi thiết lập mạng, gửi thư hay gửi dữ liệu biểu mẫu ra máy chủ. Hãy dùng dữ liệu giả khi thử. Khung HTML chỉ hiển thị thẻ, thuộc tính và tệp mẫu được hỗ trợ. Các liên kết được mô phỏng và mã JavaScript của người học không chạy trong khung.
+
+## Bộ câu hỏi bổ sung
+
+Trong **Luyện tập**, chọn **Theo đề Bài 9–12** để luyện bốn đề trong tài liệu của Hội đồng bộ môn. Chọn **Câu mới Bài 1–12** để luyện tất cả câu bổ sung, hoặc lọc một bài trước khi chọn **Câu mới**. Mở **Giải thích** để xem liên kết đến đề gốc của bài đó.
+
+Các câu trong `supplement.js` được biên soạn lại dựa trên [kho đề của GV Diệp Anh Trà](https://ontaptinhoc12.blogspot.com/), có thay đổi tình huống, số liệu và phương án. Mỗi nhận định đúng/sai được chấm độc lập theo cách tính hiện có của web.
+
+- [Bài 1–8](https://ontaptinhoc12.blogspot.com/2026/10/) bổ sung 12 câu trắc nghiệm và 4 nhận định chọn lọc mỗi bài.
+- [Bài 9](https://ontaptinhoc12.blogspot.com/2026/11/on-tap-bai-9-tin-12.html), [Bài 10](https://ontaptinhoc12.blogspot.com/2026/11/on-tap-bai-10-tin-12.html), [Bài 11](https://ontaptinhoc12.blogspot.com/2026/11/on-tap-bai-11-tin-12.html) và [Bài 12](https://ontaptinhoc12.blogspot.com/2026/11/on-tap-bai-12-tin-hoc-12.html) bổ sung 24 câu trắc nghiệm và 16 nhận định mỗi bài.
 
 ## Chạy và kiểm tra
 

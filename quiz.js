@@ -22,18 +22,26 @@ const feedbackIsOn=()=>!session.exam||session.finished;
 function resumeBar(){
  return `<a href="#quiz" class="resume">${icon('clock')}<span>${esc(session.name)} · Đã làm ${countDone()}/${session.items.length}</span><strong>Làm tiếp ${icon('arrow',17)}</strong></a>`;
 }
+function supplement(items,kind){
+ const selected=items.filter(q=>q.source&&(kind!=='pdf'||q.n>=9));
+ return selected.sort((a,b)=>a.n-b.n);
+}
 function practice(n){
  if(!units.includes(n))n=0;
  header('practice');
  const all=qs(n);
  const sets=[['all','layers','Toàn bộ câu hỏi','Đủ ba dạng bài',all.length],['common','bolt','Trọng tâm','Các ý chính cần nắm',all.filter(q=>q.common).length],
  ['mc','check','Trắc nghiệm','Chọn một trong bốn đáp án',all.filter(q=>q.type==='mc').length],['tf','tick','Đúng / Sai','Đánh giá từng nhận định',all.filter(q=>q.type==='tf').length],['short','pen','Trả lời ngắn','Điền từ khóa hoặc số',all.filter(q=>q.type==='short').length],['quick','clock','Ôn nhanh','10 câu ngẫu nhiên',10]];
+ const added=supplement(all,'new');
+ const mc=added.filter(q=>q.type==='mc').length;
+ sets.unshift(['new','book',n?'Câu mới Bài '+n:'Câu mới Bài 1–12',mc+' trắc nghiệm · '+(added.length-mc)+' ý đúng/sai',added.length]);
+ if(!n)sets.unshift(['pdf','list','Theo đề Bài 9–12','Từ 4 đề trong tài liệu tham khảo',supplement(all,'pdf').length]);
  return `<div class="wrap subpage"><div class="eyebrow"><i></i>Học đến đâu, luyện đến đó</div><h1>Luyện tập</h1>
  ${session&&!session.finished?resumeBar():''}
  <div class="filters">${options(n)}
  <label class="mode"><input type="checkbox" id="examMode" ${exam?'checked':''}> Chấm khi nộp bài</label></div>
  <p class="muted" id="modeHint">${exam?'Bạn có thể sửa đáp án đến khi nộp.':'Chọn đáp án để biết đúng hoặc sai. Bấm Giải thích khi muốn xem chi tiết.'}</p>
- <div class="sets">${sets.map(([id,k,title,note,total])=>`<button class="set" data-do="start/${n}/${id}"><span class="setIcon">${icon(k,22)}</span><span><b>${title}</b><small>${note}</small></span><em>${total} câu ${icon('right',16)}</em></button>`).join('')}</div>
+ <div class="sets">${sets.map(([id,k,title,note,total])=>`<button class="set" ${n&&id==='new'?'style="grid-column:1/-1"':''} data-do="start/${n}/${id}"><span class="setIcon">${icon(k,22)}</span><span><b>${title}</b><small>${note}</small></span><em>${total} câu ${icon('right',16)}</em></button>`).join('')}</div>
  <div class="practiceFoot"><button class="bare" data-do="stats">${icon('award')} Xem tiến độ</button><button class="bare" data-do="sources">Nguồn tham khảo ${icon('up',15)}</button></div>
  </div>`;
 }
@@ -58,8 +66,10 @@ function newQuiz(n,kind,confirmed=false) {
    return;
  }
  let items=qs(n);
- let name=(n?'Bài '+n:'12 bài')+' · '+(modes[kind]||({all:'Tổng hợp',quick:'Ôn nhanh',common:'Trọng tâm',wrong:'Câu sai',again:'Làm lại',retry:'Ôn lại'})[kind]);
- if(kind==='quick'){
+ let name=kind==='pdf'?'Theo đề Bài 9–12':(n?'Bài '+n:'12 bài')+' · '+(modes[kind]||({new:'Câu mới',all:'Tổng hợp',quick:'Ôn nhanh',common:'Trọng tâm',wrong:'Câu sai',again:'Làm lại',retry:'Ôn lại'})[kind]);
+ if(kind==='pdf'||kind==='new'){
+   items=supplement(items,kind);
+ }else if(kind==='quick'){
    const draw=(course,num)=>shuffle(qs(course).filter(q=>q.common)).slice(0,num);
    items=n?shuffle([...draw(n,10),...shuffle(qs(n).filter(q=>!q.common))].slice(0,10)):shuffle(units).slice(0,10).flatMap(k=>draw(k,1));
  }else if(kind==='common')items=shuffle(items.filter(q=>q.common));
@@ -134,6 +144,7 @@ function explanation(q,item){
  openBox('Giải thích · Bài '+q.n,`<p><b>${esc(q.ask)}</b></p>${q.code?`<pre>${esc(q.code)}</pre>`:''}
  ${selected&&item&&!isCorrect(item)?`<p class="negative">Bạn chọn · ${esc(selected)}</p>`:''}
  <p class="positive">Đáp án · ${esc(name)}</p><p>${esc(q.why)}</p>
+ ${q.source?`<a class="resource" target="_blank" rel="noopener noreferrer" href="${esc(q.source)}">Đề gốc Bài ${q.n} · GV Diệp Anh Trà ${icon('up',16)}</a>`:''}
  <div class="memory">${icon('bulb',20)}<div><b>Từ khóa</b><p>${esc(q.keys)}</p></div></div>
  <div class="practiceFoot"><a href="#learn/${q.topic}" class="textLink">${icon('book')} ${s.title}</a>${linkLesson(s,s.time)}</div>`)
 }

@@ -12,13 +12,13 @@ const sandbox={console,assert,document:{querySelector:()=>node,addEventListener(
   window:{addEventListener(){}},location:{hash:'#home',protocol:'https:'},
   localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)}};
 const ctx=vm.createContext(sandbox);
-for(const [,file] of html.matchAll(/<script defer src="\.\/([a-z]+\.js)"><\/script>/g))
+for(const [,file] of html.matchAll(/<script defer src="\.\/([a-z]+\.js)(?:\?v=\d+)?"><\/script>/g))
  vm.runInContext(read(file),ctx,{filename:file});
 vm.runInContext('('+function verify(){
   assert.equal(units.length,12);
   assert.equal(steps.length,78);
   assert.equal(steps.filter(s=>s.practical).length,26);
-  assert.equal(questions.length,206);
+  assert.equal(questions.length,494);
   assert.equal(new Set(steps.map(s=>s.id)).size,steps.length);
   assert.equal(new Set(questions.map(q=>q.id)).size,questions.length);
   assert.equal(new Set(questions.map(q=>q.ask)).size,questions.length);
@@ -32,7 +32,15 @@ vm.runInContext('('+function verify(){
   checkMarkup(home());checkMarkup(catalog(0));
   for(const n of units){
     assert.ok(courses[n].full&&courses[n].page);
-    assert.equal(qs(n).length,n>10?28:15);
+    assert.equal(qs(n).length,n>10?68:n>=9?55:31);
+    const fresh=qs(n).filter(q=>q.source);
+    assert.equal(fresh.filter(q=>q.type==='mc').length,n>=9?24:12);
+    assert.equal(fresh.filter(q=>q.type==='tf').length,n>=9?16:4);
+    for(const q of fresh){
+      assert.ok(q.id.startsWith('dt-'+n+'-'));
+      assert.ok(q.source.endsWith('/on-tap-bai-'+n+'-'+(n>=9&&n<=11?'tin':'tin-hoc')+'-12.html'));
+      assert.ok(courses[n].sources.some(([,url])=>q.source===url));
+    }
     assert.equal(lessons(n,false).length,n>10?6:4);
     for(const type of ['mc','tf','short'])assert.ok(qs(n).some(q=>q.type===type));
     checkMarkup(practice(n));checkMarkup(catalog(n));
@@ -71,10 +79,16 @@ vm.runInContext('('+function verify(){
     assert.ok(!isCorrect({id:q.id,answer:q.type==='short'?'!?':1}),q.id);
   }
   for(const n of [0,...units]){
-    for(const mode of ['all','quick','common','mc','tf','short']){
+    checkMarkup(practice(n));
+    for(const mode of ['all','quick','common','mc','tf','short','new',...(n?[]:['pdf'])]){
       location.hash='#practice/'+n;
       newQuiz(n,mode,true);
       assert.ok(session.items.length>0);
+      if(mode==='pdf'||mode==='new'){
+        const expected=questions.filter(q=>q.source&&(!n||n===q.n)&&(mode!=='pdf'||q.n>=9));
+        assert.deepEqual(session.items.map(i=>i.id),expected.sort((a,b)=>a.n-b.n).map(q=>q.id));
+        if(mode==='pdf')assert.equal(session.items.length,160);
+      }
       if(mode==='quick')assert.equal(session.items.length,10);
       if(mode==='all')assert.equal(session.items.length,qs(n).length);
       for(const item of session.items){
@@ -85,5 +99,5 @@ vm.runInContext('('+function verify(){
       }
     }
   }
-  console.log('OK · 12 bài · 52 mục kiến thức · 26 nhiệm vụ · 206 câu · 78 bộ luyện · giữ tiến độ Bài 11–12');
+  console.log('OK · 12 bài · 52 mục kiến thức · 26 nhiệm vụ · 494 câu · 92 bộ luyện · giữ tiến độ Bài 11–12');
 }.toString()+')()',ctx);
