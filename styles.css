@@ -600,3 +600,177 @@ pre{background:#22263c;color:#f3f3ff;border-radius:13px;padding:14px 17px;margin
  .labSelect{margin-bottom:10px}
  .home{padding-top:20px}
 }
+
+
+/* Readability refresh: clearer type, wider desktop layout, and comfortable touch targets. */
+:root{--read:calc(18px + var(--user))}
+body{font-size:17px;line-height:1.65}
+.wrap{width:min(1320px,calc(100% - 80px))}
+.navrow{height:82px}
+nav{gap:30px}
+nav a{font-size:16px}
+.square,.wrongLink{min-height:44px}
+.btn{font-size:16px;min-height:48px}
+.home{padding-top:clamp(42px,5.5vh,76px)}
+.home h1{font-size:clamp(46px,4.8vw,68px)}
+.intro p{font-size:18px}
+.courseGrid,.shortcuts{gap:28px}
+.cardText{padding:28px 30px 30px}
+.metadata{font-size:14px;gap:12px}
+.cardText h2{font-size:clamp(25px,2vw,30px);line-height:1.32}
+.cardActions .btn{font-size:15px}
+.summary{font-size:17px;padding:18px 20px}
+.summary small,.quick small,.set small,.entry small,.run small{font-size:14px}
+.quick{padding:20px 25px;min-height:96px}
+.quick b,.set b{font-size:18px}
+.quickIcon,.setIcon{width:50px;height:50px}
+.subpage{padding:56px 0 72px}
+.panel{padding:32px}
+.panel h2{font-size:26px}
+.learn{grid-template-columns:280px minmax(0,1fr);gap:34px;padding-top:34px}
+.toc{padding:22px}
+.toc p,.mobileToc p{font-size:15px}
+.tocLink{font-size:15px;min-height:44px;padding:9px 7px}
+.lessonContent h1{font-size:calc(clamp(34px,3vw,42px) + var(--user))}
+.lead{font-size:calc(20px + var(--user));line-height:1.65}
+.facts{padding:0 24px}
+.facts>div{padding:19px 0;gap:22px}
+.labTitle h2{font-size:24px}
+.hint{font-size:var(--read);line-height:1.6}
+.workspace{gap:16px}
+.editorBar,.resultTitle{padding:12px 17px;font-size:14px;min-height:48px}
+#source,pre,.lookupEntry code{font-size:calc(15px + var(--user));line-height:1.65}
+#source{padding:17px 18px;min-height:220px}
+#screen{min-height:210px}
+.editBtns{padding:13px 16px}
+.editBtns .btn{min-height:44px;font-size:15px}
+.labFoot,footer,.practiceFoot{font-size:14px}
+.memory,.report,.modalContent,.extraExample p{font-size:var(--read)}
+.entry{padding:19px 0}
+.sqNum{width:40px;height:40px;font-size:15px}
+.qRow,.feedback,.qPanel{width:min(1040px,calc(100% - 64px))}
+.qPanel{max-width:1040px;padding:clamp(22px,4vh,50px) 0}
+.qPanel h1{font-size:calc(clamp(26px,2.4vw,34px) + var(--user));line-height:1.42}
+.qCode{font-size:calc(17px + var(--user));line-height:1.6}
+.choice{font-size:calc(20px + var(--user));min-height:78px;padding:16px 20px;gap:17px}
+.choice>b{width:44px;height:44px;font-size:17px}
+.choices{gap:14px}
+.qFooter .btn{min-height:54px;font-size:17px;max-width:270px}
+.feedback{font-size:15px}
+dialog{width:min(620px,calc(100vw - 32px))}
+.videoDialog{width:min(760px,94vw)}
+.modalTitle{padding:17px 24px}
+.modalTitle h2{font-size:24px}
+.modalContent{padding:22px 25px 28px}
+.lookupEntry{font-size:15px}
+.lookupEntry strong{font-size:17px}
+.lookupEntry code{font-size:14px}
+
+@media(max-width:1090px){
+ .wrap{width:calc(100% - 64px)}
+ .learn{grid-template-columns:250px minmax(0,1fr);gap:28px}
+ .cardText{padding:24px}
+ .courseGrid,.shortcuts{gap:22px}
+ .workspace{gap:14px}
+}
+@media(max-width:940px){
+ .wrap{width:calc(100% - 48px)}
+ .navrow{height:76px}
+ .learn{display:block;max-width:980px;margin-inline:auto}
+ .toc,.desktopTag{display:none}
+ .qRow,.feedback,.qPanel{width:calc(100% - 48px)}
+ .qPanel{max-width:980px}
+ .panel{padding:26px}
+}
+@media(max-width:760px){
+ body{font-size:16.5px;line-height:1.62}
+ .wrap{width:calc(100% - 36px)}
+ .navrow{height:auto;row-gap:8px;padding-top:13px}
+ nav{gap:4px}
+ nav a{font-size:15px;min-height:44px}
+ .home{max-width:680px;padding-top:28px}
+ .home .intro{display:block;margin:0 0 20px}
+ .home h1{font-size:clamp(34px,7.4vw,46px);line-height:1.2}
+ .intro p{font-size:16px}
+ .home .summary{font-size:15px;padding:10px 12px}
+ .courseGrid{grid-template-columns:1fr;gap:18px}
+ .cover{height:clamp(150px,35vw,220px)}
+ .cardText{padding:21px 22px 23px}
+ .cardText h2{font-size:25px}
+ .metadata{font-size:13.5px}
+ .cardActions .btn{font-size:15px;min-height:46px}
+ .shortcuts{grid-template-columns:1fr;gap:14px}
+ .quick{padding:18px 20px;min-height:88px}
+ .quick b,.set b{font-size:17px}
+ .quick small,.set small{font-size:13px}
+ .learn{padding-top:22px;padding-bottom:44px}
+ .lessonContent h1{font-size:calc(31px + var(--user));line-height:1.25}
+ .lead{font-size:calc(18px + var(--user));line-height:1.6}
+ .facts{padding:0 18px}
+ .facts>div{grid-template-columns:1fr;gap:5px;padding:15px 0}
+ .workspace{grid-template-columns:1fr}
+ .labTitle h2{font-size:21px}
+ #source{min-height:210px}
+ #screen{min-height:200px}
+ .qRow,.feedback,.qPanel{width:calc(100% - 36px)}
+ .qPanel{padding:22px 0}
+ .qPanel h1{font-size:calc(23px + var(--user));line-height:1.4}
+ .qCode{font-size:calc(16px + var(--user))}
+ .choice{font-size:calc(19px + var(--user));min-height:68px;padding:13px 15px}
+ .choice>b{width:38px;height:38px}
+ .qFooter .btn{font-size:16px;min-height:50px}
+ .feedback{font-size:14px}
+ .panel{padding:22px}
+ .modalTitle{padding:15px 18px}
+ .modalTitle h2{font-size:21px}
+ .modalContent{padding:18px}
+ .entry{font-size:var(--read)}
+}
+@media(max-width:520px){
+ .wrap{width:calc(100% - 28px)}
+ .brand{font-size:18px}
+ .wrongLink,.square{min-height:42px}
+ nav a{font-size:14px}
+ .home{padding-top:23px}
+ .home h1{font-size:clamp(32px,8vw,40px)}
+ .intro p{font-size:15px}
+ .home .summary{font-size:14px}
+ .ring{width:39px;height:39px}
+ .cardText{padding:18px 17px 19px}
+ .cardText h2{font-size:23px}
+ .metadata{font-size:12.5px;gap:8px}
+ .chap{font-size:12px}
+ .cardActions{gap:8px}
+ .cardActions .btn{padding:9px 11px;font-size:14px}
+ .videoLink{font-size:13px}
+ .quick{padding:16px}
+ .quickIcon{width:44px;height:44px}
+ .lessonContent h1{font-size:calc(29px + var(--user))}
+ .lead{font-size:calc(17px + var(--user))}
+ .facts{padding:0 15px}
+ .labTitle,.tools{gap:8px}
+ .labTitle h2{font-size:19px}
+ .tools .bare{font-size:13px}
+ .editorBar,.resultTitle{padding:11px 13px}
+ #source{padding:14px 13px;font-size:calc(14px + var(--user))}
+ .qRow,.feedback,.qPanel{width:calc(100% - 28px)}
+ .qPanel h1{font-size:calc(21px + var(--user))}
+ .choice{font-size:calc(18px + var(--user));padding:12px;gap:10px;min-height:64px}
+ .choice>b{width:35px;height:35px}
+ .qFooter .btn{font-size:15px;padding:9px}
+ .qFooter .jump{width:48px}
+ .feedback{font-size:13px}
+ .modalContent{padding:16px}
+}
+@media(max-width:374px){
+ .wrap{width:calc(100% - 22px)}
+ .brand{font-size:17px}
+ .navrow{padding-top:10px}
+ nav a{font-size:13px}
+ .cardText{padding:16px 13px}
+ .cardText h2{font-size:21px}
+ .metadata{font-size:12px}
+ .cardActions .btn{font-size:13.5px;padding:8px 9px}
+ .qRow,.feedback,.qPanel{width:calc(100% - 20px)}
+ .choice{font-size:calc(17px + var(--user));padding:10px;min-height:60px}
+}
