@@ -61,7 +61,7 @@ function lessonCard(n){
  const c=courses[n], list=lessons(n), done=list.filter(accomplished).length;
  const at=topic(progress.last[n])||list[0];
  return `<article class="lessonCard c${n}" data-n="${n}">
-  <a href="#learn/${at.id}" class="cover" aria-label="Vào học bài ${n}">${courseArt(n)}<span class="chap">Bài ${n}</span></a>
+  <div class="coverFrame"><a href="#learn/${at.id}" class="cover" aria-label="Vào học bài ${n}">${courseArt(n)}<span class="chap">Bài ${n}</span></a><button class="openArt" data-do="atlas/${n}" aria-label="Xem sơ đồ Bài ${n}">${icon('layers',15)} Sơ đồ</button></div>
   <div class="cardText">
    <div class="metadata"><span>${icon('book',16)} ${lessons(n,false).length} mục</span><i></i><span>${icon('code',16)} ${lessons(n,true).length} thực hành</span><i></i><span>${icon('pen',15)} ${qs(n).length} câu</span></div>
    <h2><a href="#learn/${at.id}">${c.title}</a></h2>
@@ -116,12 +116,12 @@ document.addEventListener('change',e=>{
 function catalog(chosen){
  header('lab');
  return `<div class="wrap subpage"><div class="eyebrow"><i></i>${steps.filter(s=>s.practical).length} nhiệm vụ</div><h1>Thực hành</h1>
- <p class="muted">Thử tình huống, điều chỉnh mô hình hoặc viết mã rồi kiểm tra từng yêu cầu.</p><div class="labSelect">${options(chosen)}</div><div class="courseGrid">${units.filter(n=>!chosen||chosen===n).map(n=>`<section class="panel c${n}"><span class="tag">Bài ${n}</span><h2>${courses[n].title}</h2>${lessons(n,true).map((s,i)=>`<a class="entry" href="#learn/${s.id}"><b class="sqNum ${accomplished(s)?'done':''}">${accomplished(s)?icon('tick'):i+1}</b><span>${s.title}</span>${icon('right')}</a>`).join('')}<a class="textLink" href="#learn/${lessons(n)[0].id}">${icon('book')} Ôn lý thuyết bài ${n}</a></section>`).join('')}</div></div>`;
+ <p class="muted">Thử tình huống, điều chỉnh mô hình hoặc viết mã rồi kiểm tra từng yêu cầu.</p><div class="labSelect">${options(chosen)}</div><div class="courseGrid">${units.filter(n=>!chosen||chosen===n).map(n=>`<section class="panel c${n}"><div class="labCover"><button data-do="atlas/${n}" aria-label="Sơ đồ Bài ${n}">${courseArt(n)}<span class="openArt">${icon('layers',15)} Sơ đồ</span></button><span class="tag">Bài ${n}</span></div><h2>${courses[n].title}</h2>${lessons(n,true).map((s,i)=>`<a class="entry" href="#learn/${s.id}"><b class="sqNum ${accomplished(s)?'done':''}">${accomplished(s)?icon('tick'):i+1}</b><span>${s.title}</span>${icon('right')}</a>`).join('')}<a class="textLink" href="#learn/${lessons(n)[0].id}">${icon('book')} Ôn lý thuyết bài ${n}</a></section>`).join('')}</div></div>`;
 }
 function outline(current){
  const n=current.n;
  return `<div class="miniHead"><a href="#home">${icon('back',16)} Bài học</a>${courses[n].video?`<button data-do="watch/${n}">${icon('film',18)} ${courses[n].duration}</button>`:reading(n,true)}</div>
- <h3>Bài ${n}</h3><p>${courses[n].full}</p>
+ <div class="tocCaption">${stamp(coursePictures[n])}<h3>Bài ${n}</h3></div><p>${courses[n].full}</p>
  ${bar(lessons(n).filter(accomplished).length,lessons(n).length)}
  ${[false,true].map(pr=>`<h4>${pr?'Thực hành':'Kiến thức'}</h4>${lessons(n,pr).map((s,i)=>`<a class="tocLink ${s===current?'selected':''}" href="#learn/${s.id}" ${current===s?'aria-current="step"':''}><b class="${accomplished(s)?'done':''}">${accomplished(s)?icon('tick',15):i+1}</b>${s.title}</a>`).join('')}`).join('')}
  <a class="btn dark" href="#practice/${n}">Bài tập sau bài ${n} ${icon('arrow',16)}</a>`;
@@ -147,6 +147,7 @@ function workspace(s) {
   <div class="result"><div class="resultTitle"><span>${icon('eye',17)} Kết quả</span><span id="stateLabel" role="status">Mẫu trực tiếp</span></div>
    <iframe title="Minh họa tương tác" id="screen" sandbox="allow-same-origin allow-forms"></iframe>
    <div id="warnings" role="status"></div></div></div>
+  <details class="treePanel"><summary>${icon('layers',18)} Cây phần tử của mã vừa chạy</summary><div id="treeOutput"></div></details>
   <div id="checks" role="status"></div>
   <div class="labFoot"><details><summary>${s.n===11?'Tệp có thể dùng':'Lưu ý khi thử'}</summary><p>${s.n<11?'Thử thethao.html, nghethuat.html, dangky.html và media/ho.svg. Chọn Chạy mã để làm mới.':s.n===11?'media/ho.svg · media/chuong.mp3 · media/chuong.ogg · media/ho.mp4 · media/ho.webm · thethao.html · nghethuat.html · dangky.html':'Chỉ dùng thông tin giả. Biểu mẫu mô phỏng ngay trên máy. Không gửi dữ liệu ra mạng. Có thể mở thethao.html, nghethuat.html và dangky.html trong khung.'} Khung thử hỗ trợ các thẻ trong Bài 7–12 và một số thuộc tính style cơ bản. Không chạy JavaScript. Các đích bên ngoài được mô phỏng.</p></details>
    ${s.solution?btn('solution','Xem mẫu '+icon('code',16),'bare'):''}</div>
@@ -165,6 +166,7 @@ function learn(s){
   ${courses[s.n].video?`<button class="watch" data-do="watch/${s.n}/${s.time}">${icon('film')} Xem giảng · ${time(s.time)}</button>`:reading(s.n,true)}</div>
   <h1>${s.title}</h1><p class="lead">${esc(s.lead)}</p>
   ${btn('skipToLab','Đến ví dụ '+icon('down',16),'textLink labSkip')}
+  ${!s.practical?illustration(s.id):s.n>=7?`<details class="targetDemo" id="targetDemo" open><summary>${icon('eye',19)} Kết quả mẫu cần đạt</summary><iframe id="targetPreview" title="Minh họa kết quả cần đạt" sandbox="allow-same-origin allow-forms"></iframe></details>`:''}
   <div class="facts">${s.facts.map(([k,v])=>`<div><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join('')}</div>
   ${s.id==='danhsach'?'<details class="extraExample"><summary>Mở rộng · datalist khác select thế nào?</summary><p>select giới hạn ở các mục có sẵn. datalist gợi ý cho ô nhập và vẫn cho phép gõ giá trị khác nếu ô hợp lệ. Nối list của input với id của datalist. Khả năng hiện gợi ý tùy trình duyệt.</p><pre>&lt;input name="mon" list="goiy"&gt;\n&lt;datalist id="goiy"&gt;\n  &lt;option value="Bơi"&gt;\n  &lt;option value="Bóng đá"&gt;\n&lt;/datalist&gt;</pre></details>':''}
   ${s.n<=6?workshop(s):workspace(s)}
@@ -185,6 +187,7 @@ function runCode(s,validate=false){
  const src=$('#source').value;
  const frame=$('#screen'),errors=preview(frame,src);
  $('#warnings').textContent=errors.join(' ');
+ $('#treeOutput').innerHTML=markupTree(src);
  $('#stateLabel').textContent=errors.length?'Cần kiểm tra':'Đã chạy';
  $('#checks').replaceChildren();
  if(validate&&s.practical){
@@ -200,6 +203,8 @@ function runCode(s,validate=false){
 }
 function mountLab(s){
  const field=$('#source');
+ const goal=$('#targetPreview');
+ if(goal&&s.solution)preview(goal,s.solution);
  field.oninput=()=>{
    drafts[s.id]=field.value;$('#stateLabel').textContent='Có thay đổi · Chạy lại';$('#checks').replaceChildren();
  };
@@ -260,7 +265,7 @@ const glossary=[
 function lookup(){
  openBox('Tra cứu thẻ HTML',`<label class="search">${icon('search')}<input id="searchTerm" placeholder="Tìm thẻ, thuộc tính, công dụng…" aria-label="Tìm trong bảng HTML"></label><div id="results"></div>`);
  const fold=v=>v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
- const find=()=>{$('#results').innerHTML=glossary.filter(entry=>fold(entry.join(' ')).includes(fold($('#searchTerm').value.trim()))).map(([tag,label,sample,id])=>`<a class="lookupEntry" href="#learn/${id}"><strong>${tag} ${icon('right',15)}</strong>${label}<code>${esc(sample)}</code></a>`).join('')||'<p>Thử tìm theo tên thẻ, ví dụ “input”.</p>'};
+ const find=()=>{$('#results').innerHTML=glossary.filter(entry=>fold(entry.join(' ')).includes(fold($('#searchTerm').value.trim()))).map(([tag,label,sample,id])=>`<a class="lookupEntry" href="#learn/${id}"><strong>${stamp(topicPictures[id])} ${tag} ${icon('right',15)}</strong>${label}<code>${tintedCode(sample)}</code></a>`).join('')||'<p>Thử tìm theo tên thẻ, ví dụ “input”.</p>'};
  $('#searchTerm').oninput=find;find();
 }
 function sources(){
@@ -268,12 +273,12 @@ function sources(){
  openBox('Nguồn học liệu',`<p>Biên soạn theo Bài 1–12, SGK Tin học 12, định hướng Tin học ứng dụng, bộ Kết nối tri thức với cuộc sống.</p>
  ${external('https://sachdientu.nxbgd.vn/bg/tin-hoc-12?v=v2','Học liệu Tin học 12 · NXB Giáo dục Việt Nam')}
  ${external('https://filethpt.hcm.edu.vn/data/doc/2025/thptcuchi/2025_2/5/tin-hoc-12_52202522.pdf','Tài liệu Tin học ứng dụng 12 · THPT Củ Chi')}
- ${units.map(n=>`<h3>Bài ${n} · ${courses[n].title}</h3>${external(reference+'#page='+courses[n].page,'Tài liệu THPT Củ Chi · Trang '+courses[n].page)}${courses[n].video?external(video(n),'Bài giảng IT-Master · '+courses[n].duration):''}${courses[n].sources.map(([name,url])=>external(url,name)).join('')}`).join('')}
+ ${units.map(n=>`<h3 class="refTitle c${n}">${stamp(coursePictures[n])} Bài ${n} · ${courses[n].title}</h3>${external(reference+'#page='+courses[n].page,'Tài liệu THPT Củ Chi · Trang '+courses[n].page)}${courses[n].video?external(video(n),'Bài giảng IT-Master · '+courses[n].duration):''}${courses[n].sources.map(([name,url])=>external(url,name)).join('')}`).join('')}
  <h3>Kiểm tra cú pháp</h3><div class="mdn">${['img','video','audio','iframe','form','label','input','select','textarea'].map(tag=>external('https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/'+tag,'MDN · '+tag)).join('')}</div>
  <p class="muted">Câu hỏi được viết lại theo các dạng ôn tập. Nhãn “Trọng tâm” đánh dấu kiến thức được chọn để ôn nhanh, không biểu thị tần suất thi. Các mốc video là điểm bắt đầu gần nhất của từng ý.</p>`)
 }
 function stats(){
- openBox('Tiến độ của bạn',`<p class="muted">Tính theo kết quả gần nhất của từng câu trên thiết bị này.</p>${units.map(n=>`<div class="statRow"><b>Bài ${n}</b><span>${correct(n)}/${qs(n).length} câu đúng</span>${bar(correct(n),qs(n).length)}<small>Đã học ${lessons(n,false).filter(accomplished).length}/${lessons(n,false).length} mục · Đã đạt ${lessons(n,true).filter(accomplished).length}/${lessons(n,true).length} bài thực hành</small></div>`).join('')}
+ openBox('Tiến độ của bạn',`${chart(questions,'progress')}<p class="muted">Tính theo kết quả gần nhất của từng câu trên thiết bị này.</p>${units.map(n=>`<div class="statRow c${n}">${stamp(coursePictures[n])}<b>Bài ${n}</b><span>${correct(n)}/${qs(n).length} câu đúng</span>${bar(correct(n),qs(n).length)}<small>Đã học ${lessons(n,false).filter(accomplished).length}/${lessons(n,false).length} mục · Đã đạt ${lessons(n,true).filter(accomplished).length}/${lessons(n,true).length} bài thực hành</small></div>`).join('')}
  <a class="btn dark" href="#wrong">${icon('flag')} Luyện lại ${mistakes().length} câu sai</a>
  <h3>Các lượt đã nộp</h3>${progress.runs.map(r=>`<div class="run"><span>${esc(r.name)}<small>${esc(r.date)}</small></span><b>${r.good}/${r.total}</b></div>`).join('')||'<p>Chưa có lượt nào.</p>'}`);
 }
@@ -319,6 +324,7 @@ document.addEventListener('click',async event=>{
   case 'outline':openBox('Mục lục',outline(s),'mobileToc c'+s.n);break;
   case 'stats':stats();break;
   case 'lookup':lookup();break;
+  case 'atlas':gallery(+arg,arg2);break;
   case 'sources':sources();break;
   case 'run':runCode(s);notify('Đã chạy mã');if(innerWidth<760)$('#screen').scrollIntoView({block:'nearest'});break;
   case 'check':runCode(s,true);break;

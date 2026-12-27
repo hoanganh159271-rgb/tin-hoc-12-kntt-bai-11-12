@@ -41,6 +41,7 @@ function practice(n){
  <div class="filters">${options(n)}
  <label class="mode"><input type="checkbox" id="examMode" ${exam?'checked':''}> Chấm khi nộp bài</label></div>
  <p class="muted" id="modeHint">${exam?'Bạn có thể sửa đáp án đến khi nộp.':'Chọn đáp án để biết đúng hoặc sai. Bấm Giải thích khi muốn xem chi tiết.'}</p>
+ ${practiceMap(n,all)}
  <div class="sets">${sets.map(([id,k,title,note,total])=>`<button class="set" ${n&&id==='new'?'style="grid-column:1/-1"':''} data-do="start/${n}/${id}"><span class="setIcon">${icon(k,22)}</span><span><b>${title}</b><small>${note}</small></span><em>${total} câu ${icon('right',16)}</em></button>`).join('')}</div>
  <div class="practiceFoot"><button class="bare" data-do="stats">${icon('award')} Xem tiến độ</button><button class="bare" data-do="sources">Nguồn tham khảo ${icon('up',15)}</button></div>
  </div>`;
@@ -57,8 +58,8 @@ function wrongPage(){
  return `<div class="wrap subpage wrongs"><div class="eyebrow"><i></i>Ôn tập cá nhân</div><h1>Câu sai <span>${bad.length}</span></h1>
  <p class="muted">Câu được gỡ khỏi danh sách khi bạn trả lời đúng ở lần sau.</p>
  ${session&&!session.finished?resumeBar():''}
- ${bad.length?`<div class="practiceFoot">${btn('start/0/wrong','Làm lại câu sai '+icon('arrow'),'btn dark')}</div>
- <div class="panel">${bad.map(q=>`<button class="entry" data-do="review/${q.id}"><span><small>Bài ${q.n} · ${esc(q.keys)}</small>${esc(q.ask)}</span>${icon('right')}</button>`).join('')}</div>`:`<div class="empty"><span class="quickIcon">${icon('flag',25)}</span><h2>Chưa có câu cần ôn lại</h2><a class="btn dark" href="#practice">Chọn bài tập ${icon('arrow')}</a></div>`}</div>`
+ ${bad.length?`${missedMap(bad)}<div class="practiceFoot">${btn('start/0/wrong','Làm lại câu sai '+icon('arrow'),'btn dark')}</div>
+ <div class="panel">${bad.map(q=>`<button class="entry" data-do="review/${q.id}">${stamp(topicPictures[q.topic])}<span><small>Bài ${q.n} · ${esc(q.keys)}</small>${esc(q.ask)}</span>${icon('right')}</button>`).join('')}</div>`:`<div class="empty"><div class="emptyArt">${diagrams.frame(diagrams.row(['Làm bài','Xem giải thích','Ôn lại'],['pen','bulb','form']))}</div><h2>Chưa có câu cần ôn lại</h2><a class="btn dark" href="#practice">Chọn bài tập ${icon('arrow')}</a></div>`}</div>`
 }
 function newQuiz(n,kind,confirmed=false) {
  if(session&&!session.finished&&countDone()&&!confirmed){
@@ -112,8 +113,8 @@ function renderQuiz(reset=true){
  <span class="qName">${esc(session.name)} ${session.exam?'· Chấm khi nộp':''}</span>
  ${btn('size','Aa','square typeSize','aria-label="Cỡ chữ"')}${btn('finish','Nộp bài','btn small')}</div>${bar(done,items.length)}</div>
  <div class="qScroll"><div class="qPanel c${q.n}"><div class="qMeta"><span class="tag">Bài ${q.n}</span><strong>${modes[q.type]}</strong>${q.common?`<span class="hot">${icon('bolt',15)} Trọng tâm</span>`:''}</div>
- <h1>${esc(q.ask)}</h1>
- ${q.code?`<pre class="qCode">${esc(q.code)}</pre>`:''}
+ <div class="questionTitle">${quizPicture(q)}<h1>${esc(q.ask)}</h1></div>
+ ${q.code?`<pre class="qCode">${tintedCode(q.code)}</pre>`:''}
  ${q.type==='short'?`<form id="shortAnswer"><input autocomplete="off" autocapitalize="off" spellcheck="false" id="answer" placeholder="Nhập câu trả lời…" aria-label="Câu trả lời" maxlength="75" value="${esc(item.answer??item.draft??'')}" ${locked?'disabled':''} ${/^\d+$/.test(q.options[0])?'inputmode="numeric"':''} required><button class="btn dark" ${locked?'disabled':''}>${session.exam?'Lưu':'Kiểm tra'}</button></form>`:
  `<div class="choices ${q.type}">${item.order.map((val,i)=>`<button data-do="pick/${val}" aria-pressed="${item.answer===val}" class="choice ${item.answer===val?locked?good?'yes':'no':'picked':''}" ${locked?'disabled':''}><b>${String.fromCharCode(65+i)}</b><span>${esc(q.options[val])}</span>${item.answer===val?icon(!locked||good?'tick':'cross',21):''}</button>`).join('')}</div>`}
  </div></div>
@@ -134,19 +135,21 @@ function renderQuiz(reset=true){
 }
 function jump(){
  openBox('Bảng câu hỏi',`<p class="muted">Đã làm ${countDone()}/${session.items.length} câu. Chọn một số để chuyển đến câu đó.</p>
- <div class="numberGrid">${session.items.map((item,i)=>btn('goq/'+i,i+1,'square '+(item.answer===undefined?'':session.exam?'picked':isCorrect(item)?'yes':'no')+(i===session.pos?' currentNum':''))).join('')}</div>
+ ${bar(countDone(),session.items.length)}<div class="numberGrid">${session.items.map((item,i)=>btn('goq/'+i,i+1,'square '+(item.answer===undefined?'':session.exam?'picked':isCorrect(item)?'yes':'no')+(i===session.pos?' currentNum':''))).join('')}</div>
  <div class="practiceFoot">${btn('blank','Câu chưa làm','bare',session.items.length===countDone()?'disabled':'')+btn('finish','Nộp bài','btn dark')}</div>`);
 }
 function explanation(q,item){
  const name=q.type==='short'?q.options[0]:(item?String.fromCharCode(65+item.order.indexOf(0))+'. ':'')+q.options[0];
  const selected=item?.answer===undefined?'':q.type==='short'?item.answer:q.options[item.answer];
  const s=topic(q.topic);
- openBox('Giải thích · Bài '+q.n,`<p><b>${esc(q.ask)}</b></p>${q.code?`<pre>${esc(q.code)}</pre>`:''}
+ openBox('Giải thích · Bài '+q.n,`<p><b>${esc(q.ask)}</b></p>${q.code?`<pre>${tintedCode(q.code)}</pre>`:''}
  ${selected&&item&&!isCorrect(item)?`<p class="negative">Bạn chọn · ${esc(selected)}</p>`:''}
  <p class="positive">Đáp án · ${esc(name)}</p><p>${esc(q.why)}</p>
+ ${explainVisual(q)}
  ${q.source?`<a class="resource" target="_blank" rel="noopener noreferrer" href="${esc(q.source)}">Đề gốc Bài ${q.n} · GV Diệp Anh Trà ${icon('up',16)}</a>`:''}
  <div class="memory">${icon('bulb',20)}<div><b>Từ khóa</b><p>${esc(q.keys)}</p></div></div>
- <div class="practiceFoot"><a href="#learn/${q.topic}" class="textLink">${icon('book')} ${s.title}</a>${linkLesson(s,s.time)}</div>`)
+ <div class="practiceFoot"><a href="#learn/${q.topic}" class="textLink">${icon('book')} ${s.title}</a>${linkLesson(s,s.time)}</div>`);
+ showExample(q);
 }
 function finish(){
  const un=session.items.length-countDone();
@@ -164,9 +167,9 @@ function results(){
  const a=session.items,good=a.filter(isCorrect).length,miss=a.length-countDone();
  return `<div class="wrap subpage wrongs"><div class="eyebrow"><i></i>${esc(session.name)}</div>
  <h1>Kết quả · ${good}/${a.length}</h1>
- <p>${good} đúng · ${a.length-good-miss} sai · ${miss} bỏ trống</p>
+ ${reviewBreakdown(a)}
  <div class="row">${good<a.length?btn('start/'+session.n+'/retry','Ôn lại '+(a.length-good)+' câu','btn dark'):''}${btn('start/'+session.n+'/again','Làm lại')}<a href="#practice" class="btn">Bộ khác</a></div>
- <div class="panel"><h2>Xem lại từng câu</h2>${a.map((item,i)=>`<button class="entry" data-do="detail/${i}"><b class="sqNum ${item.answer===undefined?'':isCorrect(item)?'yes':'no'}">${i+1}</b><span><small>${item.answer===undefined?'Bỏ trống':isCorrect(item)?'Đúng':'Sai'} · ${esc(byId(item.id).keys)}</small>${esc(byId(item.id).ask)}</span>${icon('right')}</button>`).join('')}</div></div>`;
+ <div class="panel"><h2>Xem lại từng câu</h2>${a.map((item,i)=>`<button class="entry" data-do="detail/${i}"><b class="sqNum ${item.answer===undefined?'':isCorrect(item)?'yes':'no'}">${i+1}</b>${stamp(topicPictures[byId(item.id).topic])}<span><small>${item.answer===undefined?'Bỏ trống':isCorrect(item)?'Đúng':'Sai'} · ${esc(byId(item.id).keys)}</small>${esc(byId(item.id).ask)}</span>${icon('right')}</button>`).join('')}</div></div>`;
 }
 function commitDraft(){
  const item=session.items[session.pos];

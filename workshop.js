@@ -61,7 +61,7 @@ function bindWorkshop(s){
  function update(){
    for(const input of items)if(input.type==='range')input.previousElementSibling.textContent=input.value+' '+input.dataset.unit;
    const [heading,labels,ok]=s.simulate(values());
-   $('#model').innerHTML='<strong>'+esc(heading)+'</strong>'+flow(labels);
+   $('#model').innerHTML=labDiagram(s,values())+'<strong>'+esc(heading)+'</strong>'+flow(labels);
    $('#model').classList.toggle('met',ok===true);
    report.replaceChildren();
  }

@@ -7,7 +7,7 @@ const html=read('index.html');
 const store=new Map([['tin12html.1.progress',JSON.stringify({
   last:{11:'anh'},done:['anh'],size:0,answers:{'11-1':true,'12-2':false},runs:[]
 })]]);
-const node={addEventListener(){},style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},focus(){}};
+const node={showModal(){},addEventListener(){},style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},focus(){}};
 const sandbox={console,assert,document:{querySelector:()=>node,addEventListener(){},documentElement:node},
   window:{addEventListener(){}},location:{hash:'#home',protocol:'https:'},
   localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)}};
@@ -30,6 +30,17 @@ vm.runInContext('('+function verify(){
     for(const [,id] of markup.matchAll(/href="#learn\/([^"]+)"/g))assert.ok(topic(id),id);
   }
   checkMarkup(home());checkMarkup(catalog(0));
+  assert.equal(Object.keys(atlas).length,52);
+  for(const [, , ,id] of glossary)checkMarkup(stamp(topicPictures[id]));
+  checkMarkup(wrongPage());
+  for(const s of steps.filter(s=>!s.practical)){
+    assert.equal(atlas[s.id].notes.length,2);
+    assert.notEqual(scene(s.id,0),scene(s.id,1));
+    for(const i of [0,1])checkMarkup(illustration(s.id,i));
+    gallery(s.n,s.id);
+    checkMarkup(dialog.innerHTML);
+    assert.ok(dialog.innerHTML.includes('data-figure="'+s.id+'"'));
+  }
   for(const n of units){
     assert.ok(courses[n].full&&courses[n].page);
     assert.equal(qs(n).length,n>10?68:n>=9?55:31);
@@ -57,6 +68,7 @@ vm.runInContext('('+function verify(){
         let hits=0;
         function walk(selected){
           if(selected.length<vals.length){for(const value of vals[selected.length])walk([...selected,value]);return}
+          checkMarkup(labDiagram(s,selected));
           const [heading,labels]=s.simulate(selected);
           assert.ok(heading&&labels.every(v=>typeof v==='string'&&v.length>0),s.id);
           if(s.test(selected).every(([,good])=>good)){
@@ -73,6 +85,10 @@ vm.runInContext('('+function verify(){
   for(const [id,a] of Object.entries(known))assert.ok(topic(id).test(a).every(([,ok])=>ok),id);
   for(const q of questions){
     assert.equal(topic(q.topic).n,q.n);
+    checkMarkup(quizPicture(q));
+    checkMarkup(explainVisual(q));
+    assert.ok(explainVisual(q).includes('data-figure="'+q.topic+'"'));
+    assert.equal(tintedCode(q.code).replace(/<[^>]+>/g,''),esc(q.code));
     assert.ok(q.keys&&q.why&&q.ask&&q.options.every(Boolean),q.id);
     assert.equal(new Set(q.options).size,{tf:2,short:1,mc:4}[q.type],q.id);
     assert.ok(isCorrect({id:q.id,answer:q.type==='short'?q.options[0].toUpperCase():0}),q.id);
@@ -84,6 +100,7 @@ vm.runInContext('('+function verify(){
       location.hash='#practice/'+n;
       newQuiz(n,mode,true);
       assert.ok(session.items.length>0);
+      checkMarkup(reviewBreakdown(session.items));
       if(mode==='pdf'||mode==='new'){
         const expected=questions.filter(q=>q.source&&(!n||n===q.n)&&(mode!=='pdf'||q.n>=9));
         assert.deepEqual(session.items.map(i=>i.id),expected.sort((a,b)=>a.n-b.n).map(q=>q.id));
@@ -99,5 +116,5 @@ vm.runInContext('('+function verify(){
       }
     }
   }
-  console.log('OK · 12 bài · 52 mục kiến thức · 26 nhiệm vụ · 494 câu · 92 bộ luyện · giữ tiến độ Bài 11–12');
+  console.log('OK · 12 bài · 52 mục kiến thức · 104 hình so sánh · 26 nhiệm vụ · 494 câu · 92 bộ luyện · giữ tiến độ Bài 11–12');
 }.toString()+')()',ctx);

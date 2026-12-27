@@ -39,3 +39,11 @@ Chạy `node verify.cjs` bằng Node.js 18 trở lên để kiểm tra số li�
 - `content.js` và `questions.js` giữ nội dung Bài 11–12 cùng các mốc bài giảng IT-Master cho [Bài 11](https://www.youtube.com/watch?v=XK4bpa54TKI) và [Bài 12](https://www.youtube.com/watch?v=g6mMu-gRPM8).
 - `lab.js` chạy bản xem trước, mô phỏng liên kết và biểu mẫu, chấm bài viết mã. `app.js`, `art.js`, `quiz.js` và `styles.css` phụ trách điều hướng, giao diện và luyện tập.
 - `thethao.html`, `nghethuat.html`, `dangky.html` và `caulacbo.html` là các trang mẫu. Ảnh, đoạn phim khinh khí cầu và âm báo được tạo cho bài học. Phông Inter rút gọn theo SIL Open Font License, xem `media/OFL.txt`.
+
+## Minh họa trực quan
+
+- Nút **Sơ đồ** trên mỗi bìa mở thư viện minh họa của bài. Mỗi mục kiến thức cho phép chuyển giữa hai tình huống, với hình và chú thích đi cùng nhau.
+- Trong thực hành Bài 1–6, hình cập nhật theo dữ liệu người học chọn. Bài 7–12 có cây phần tử từ mã vừa chạy. Các bài viết mã có thêm khung kết quả mẫu độc lập với bản đang sửa.
+- Phần đề dùng hình theo chủ đề. Sơ đồ có chú thích nằm trong **Giải thích** sau khi chấm. Một số đoạn mã hoàn chỉnh có thể chạy thử trong khung giới hạn của bài học.
+- Biểu đồ ở trang luyện tập, tiến độ, câu sai và kết quả dùng số liệu trên thiết bị hiện tại. Cột và thanh màu đi kèm số đếm.
+- Sơ đồ được vẽ bằng SVG trong `visuals.js`, bố cục trong `visuals.css`. Chạy `node verify.cjs` để kiểm tra cả hai trạng thái của từng sơ đồ và liên kết với ngân hàng câu hỏi.
